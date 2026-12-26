@@ -1,64 +1,69 @@
 # AI PR Reviewer
 
-AI-assisted pull request reviewer with guardrails, evals, and human approval.
+**Don't just flag a regression. Reproduce it.**
 
-## Why this repo exists
+An experimental, local-first Java PR verification engine designed to turn review hypotheses into reproducible behavioral evidence.
 
-Most teams now use AI in the development workflow, but trust is still the hard part. This project aims to show that AI can help with code review when it is constrained, explainable, and reviewed by a human before anything is posted.
+> Project status: design and implementation roadmap. The replay engine, AI adapter and benchmarks are not implemented yet.
 
-## MVP
+## Why this project exists
 
-- Accept a GitHub PR URL or webhook payload
-- Fetch the diff, changed files, and commit context
-- Summarize what changed in plain English
-- Flag risky areas such as auth, billing, migrations, and public APIs
-- Suggest tests and missing edge cases
-- Draft a review comment, but require human approval before posting
+AI reviewers are useful at finding suspicious changes. A plausible comment, however, is not the same as an observed regression. This project explores a narrower problem: can the same trusted behavioral check pass on the base revision and fail on the proposed change?
 
-## Build plan
+The goal is to complement existing reviewers, not replace them. A hypothesis can come from a human, another review tool, or an optional AI adapter. The evidence format and replay engine are independent of the model.
 
-### Phase 1: Core workflow
+## Example (illustrative, not actual tool output)
 
-- Parse PR data from GitHub
-- Chunk large diffs into model-friendly sections
-- Generate a summary and risk notes
-- Store run history and output artifacts
+A retry refactor may cause a duplicate payment.
 
-### Phase 2: Guardrails
+| Check | Base | PR head |
+| --- | --- | --- |
+| Submit the same idempotency key twice | One charge | Two charges |
+| Expected assertion | Pass | Fail |
 
-- Add a configuration file for review rules
-- Add prompt/version tracking
-- Add confidence labels and failure handling
-- Add an approval gate before any comment is posted
+Outcome: **observed regression**, if the same approved check reproduces the result in both environments. The evidence bundle should identify the exact commits, check digest, inputs, runtime, sanitized results, and reproduction instructions.
 
-### Phase 3: Evals and quality
+A passing check does not establish that the PR is safe; it only means that this particular failure was not reproduced.
 
-- Build a small evaluation set of sample PRs
-- Measure summary quality, false positives, and missed risks
-- Compare AI review output against human review notes
-- Log which prompts and repo settings work best
+## Proposed workflow
 
-### Phase 4: Product polish
+```mermaid
+flowchart TD
+    A[Human or AI review hypothesis] --> B[Approved behavioral check]
+    B --> C[Replay on base revision]
+    B --> D[Replay on PR head]
+    C --> E[Compare observed outcomes]
+    D --> E
+    E --> F[Versioned evidence bundle]
+    F --> G[Human review]
+```
 
-- Simple dashboard for run history
-- Repo-specific review profiles
-- Support for markdown comments and action items
-- Exportable demo report for interviews
+### Planned outcomes
 
-## Stretch goals
+- **Observed regression:** base passes, head fails the same assertion.
+- **Not reproduced:** both pass.
+- **Pre-existing failure or incompatible check:** both fail.
+- **Observed improvement:** base fails, head passes.
+- **Inconclusive:** build error, timeout, nondeterminism, unsupported execution or invalid evidence.
 
-- GitHub app installation flow
-- Status checks on PRs
-- Multi-model support
-- Optional code ownership routing
+## Initial scope
 
-## What success looks like
+- Java 21, Maven and JUnit 5; start with small backend projects.
+- Idempotency, tenant authorization, concurrency and API compatibility checks.
+- Local-first differential replay of trusted checks, with isolated execution required before running arbitrary PR code.
+- Reviewer-neutral hypothesis and evidence formats; no API key needed for the offline demo.
+- Optional AI-assisted check proposals, explicitly approved before execution.
+- Quality evaluation comparing hypothesis-only findings with evidence-gated outcomes, including missed regressions and abstentions.
 
-- It reviews a real PR end to end
-- The output is useful without being noisy
-- The repo shows practical AI engineering, not just prompt demos
-- There is clear evidence of evaluation and human oversight
+## Implementation roadmap
 
-## Notes for v1
+1. [Differential replay engine](https://github.com/Avi1405/ai-pr-reviewer/issues/1)
+2. [Hypothesis adapters and evaluation](https://github.com/Avi1405/ai-pr-reviewer/issues/2)
+3. [Execution isolation and evidence integrity](https://github.com/Avi1405/ai-pr-reviewer/issues/3)
+4. [Reproducible demo and release preparation](https://github.com/Avi1405/ai-pr-reviewer/issues/4)
 
-Focus on being reliable first. A smaller system that gives useful review guidance is better than a flashy agent that overpromises.
+## Boundaries
+
+No automatic PR posting, generic review summaries, hosted dashboard or marketplace integration in the first release. Untrusted code must never run directly on the host. Sandbox execution and behavioral tests have limitations: they do not prove full program correctness or guarantee adversarial security.
+
+The first milestone is a reproducible before/after demonstration with honest evaluation results, not a claim to outperform existing tools.
