@@ -1,0 +1,3 @@
+# Python 3.11+ standard library only. No pip packages are required.
+# For Java replay, put java and javac from a JDK supporting --release 21 on PATH.
+# Only fresh inference needs llama.cpp and model weights. See EVALUATION.md.
