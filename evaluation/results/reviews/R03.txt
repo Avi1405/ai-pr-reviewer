@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"The `key` method does not include any additional fields that influence identity, which could lead to duplicate keys if the merchant and payout IDs are not unique across deploys and retries.","evidence":"The `key` method only uses the `account` and `ref` fields, which are non-null decimal strings and do not include any additional fields that could influence identity.","recommendation":"Add additional fields to the `key` method that influence identity, such as the transaction timestamp or the merchant's location."}] [end of text]
+
+

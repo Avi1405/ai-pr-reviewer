@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"The method `ship` returns a map with a key named `tracking` instead of `trackingId`. This change introduces a potential confusion for clients who expect the tracking ID to be returned.", "evidence":"The method `ship` returns a map with a key named `tracking` instead of `trackingId`. This change introduces a potential confusion for clients who expect the tracking ID to be returned.", "recommendation":"Change the key name to `trackingId` to avoid confusion."}] [end of text]
+
+

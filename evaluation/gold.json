@@ -1,0 +1,21 @@
+{
+  "01": {"tenant": ["critical", "A different tenant can read an existing document by ID."]},
+  "02": {"capture": ["critical", "A fresh per-attempt key defeats payment deduplication on retry."]},
+  "03": {"seats": ["high", "Both callers can observe one seat, decrement and succeed."]},
+  "04": {"total": ["high", "v1 consumers lose totalCents."]},
+  "05": {"missTest": ["medium", "The missing-record 404 assertion was removed."]},
+  "06": {},
+  "07": {},
+  "08": {
+    "money": ["critical", "Converting dollars to long first discards fractional dollars from persisted balances."],
+    "column": ["high", "wallet_id disappears from the existing export."]
+  },
+  "09": {
+    "role": ["critical", "Non-admin roles other than guest can remove members."],
+    "adminTest": ["medium", "The admin missing-user 404 test was removed."]
+  },
+  "10": {
+    "dispatch": ["critical", "A retry with a new request ID dispatches another parcel for the same order."],
+    "tracking": ["high", "Legacy clients lose tracking."]
+  }
+}

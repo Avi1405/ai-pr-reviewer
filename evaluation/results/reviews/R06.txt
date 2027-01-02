@@ -1,0 +1,8 @@
+[{
+  "severity": "high",
+  "issue": "Inconsistent formatting in invoice labels",
+  "evidence": "The label method does not include a space between 'Invoice' and the invoice ID, which can lead to confusion and potential errors.",
+  "recommendation": "Add a space between 'Invoice' and the invoice ID in the label method."
+}] [end of text]
+
+

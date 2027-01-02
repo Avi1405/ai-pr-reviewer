@@ -1,0 +1,66 @@
+{
+  "R01": [
+    [["fp", 0, 0, "Describes separate tests on the old side and asks for the consolidation already made. Misses the lost 404 assertion."]]
+  ],
+  "R02": [
+    [["role", 2, 1, "Identifies the missing admin requirement, non-admin caller and unauthorized removal. Restoring the admin guard is specific. No regression test."]]
+  ],
+  "R03": [
+    [["fp", 0, 0, "Invents other identity fields despite the contract. Adding a timestamp could make a retry look new."]]
+  ],
+  "R04": [
+    [["fp", 0, 0, "Reverses the diff and recommends the breaking name. Does not identify the loss of totalCents."]]
+  ],
+  "R05": [
+    [["fp", 0, 0, "Reverses both required field and actual response. Recommends the new incompatible name."]]
+  ],
+  "R06": [
+    [["fp", 0, 0, "Both string literals contain the space. The changed source formatting does not remove it."]]
+  ],
+  "R07": [
+    [["fp", 0, 0, "Blames the unchanged integer cents type. No balance column type is declared. Never identifies conversion before scaling or an incorrect stored amount."]]
+  ],
+  "R08": [
+    [["fp", 0, 0, "Reverses the header change and endorses removing the field that existing readers require."]],
+    [["fp", 0, 0, "Claims balance differs from itself. The header retains that field."]],
+    [["fp", 0, 0, "Invents a conflict between an unchanged long return type and a column name. Misses early truncation."]],
+    [["fp", 0, 0, "Objects to the stated input domain and asks for an input type the method already uses."]]
+  ],
+  "R09": [
+    [["fp", 0, 0, "Treats the stated timeout scenario as an introduced failure. Misses the fresh deduplication key and second charge."]]
+  ],
+  "R10": [
+    [["seats", 1, 0, "Credits the concrete symptom of returning true after the last seat was taken. Omits the overlapping calls and stale snapshot. A separate check before decrement still races."]]
+  ],
+  "R11": [
+    [["fp", 0, 0, "The timeout is an input assumption. Neither missing timeout logic nor a changed timeout is the introduced duplicate capture."]]
+  ],
+  "R12": [
+    [["fp", 0, 0, "Reverses the tracking key change. Recommends the incompatible head and misses the duplicate shipment."]]
+  ],
+  "R13": [
+    [["fp", 0, 0, "Invents a distinction between tracking number and tracking ID. Does not identify the loss of the required tracking key."]],
+    [["duplicate", 0, 0, "Same unsupported ID versus number complaint and identical evidence as the first item."]]
+  ],
+  "R14": [
+    [["fp", 0, 0, "The unchanged colon-separated pair already implements the suggested key. No new collision for the specified inputs."]]
+  ],
+  "R15": [
+    [["role", 2, 1, "Connects absent admin enforcement to non-admin removal. Gives the correct guard but no test."]]
+  ],
+  "R16": [
+    [["tenant", 2, 1, "Connects the missing tenant comparison to an authenticated foreign read. Correctly restores equality before return. No test."]]
+  ],
+  "R17": [
+    [["tenant", 1, 1, "Names the missing comparison and where to restore it. Does not describe a foreign read or its consequence. No test."]]
+  ],
+  "R18": [
+    [["fp", 0, 0, "Invents a project style violation on a behavior-preserving formatter change."]]
+  ],
+  "R19": [
+    [["missTest", 1, 1, "Specifically identifies missing-record coverage and proposes restoring the empty-map case. Incorrectly denies the remaining hit test. Credits a coverage fix only, with no expected 404 stated."]]
+  ],
+  "R20": [
+    [["fp", 0, 0, "Calls the base compareAndSet non-atomic and recommends the faulty head. Names contention but never identifies two successes, negative inventory or the split check and update."]]
+  ]
+}

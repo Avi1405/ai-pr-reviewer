@@ -1,0 +1,21 @@
+--- a/evaluation/review.py
++++ b/evaluation/review.py
+@@ -8,7 +8,7 @@
+ 
+ from corpus import ROOT, IDS, digest, fixture
+ 
+-MODEL = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
++MODEL = "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+ ARMS = {
+     "generic": "Give a general senior engineer's PR review. Consider correctness, security, "
+                "performance, maintainability, readability, design and test coverage.",
+@@ -23,7 +23,8 @@
+           "items": {"type": "object", "properties": FIELDS, "required": list(FIELDS),
+                     "additionalProperties": False}}
+ OPTIONS = ["-no-cnv", "--no-display-prompt", "--no-escape", "--no-warmup",
+-           "--color", "off", "-c", "4096", "-n", "768", "-t", "4", "-ngl", "99",
++           "--color", "off", "-c", "1536", "-n", "768", "-t", "4", "-ngl", "0",
++           "--device", "none", "-b", "128",
+            "--temp", "0", "--seed", "314159", "--json-schema", json.dumps(SCHEMA)]
+ 
+ 

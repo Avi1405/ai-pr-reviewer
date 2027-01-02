@@ -1,0 +1,8 @@
+[{
+    "severity": "high",
+    "issue": "Key duplication",
+    "evidence": "The `send` method duplicates the key by concatenating `merchant` and `payout` without any additional logic.",
+    "recommendation": "Add a unique identifier to the key to ensure it remains stable across deploys and retries. This can be achieved by using a combination of `merchant` and `payout` with a separator, such as a colon or a hyphen."
+}] [end of text]
+
+

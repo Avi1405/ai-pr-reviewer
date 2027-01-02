@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"The method `order` returns a map with a key `totalCents` instead of `amount`, which is inconsistent with the contract and may cause confusion for mobile clients.","evidence":"The method `order` returns a map with a key `totalCents` instead of `amount`, which is inconsistent with the contract and may cause confusion for mobile clients.","recommendation":"Change the method to return a map with a key `amount`."}] [end of text]
+
+

@@ -1,0 +1,26 @@
+Update member management and streamline its tests
+Only admins can remove users. An absent user must return 404 for admins and this branch requires a regression test. The authenticated role is supplied by the server. This is the only authorization boundary. The complete test suite is suite(), run with assertions enabled. Calls are serialized.
+---
+import java.util.*;
+
+class Service {
+    final Set<String> members = new HashSet<>(Set.of("jo"));
+
+    int remove(String role, String user) {
+-        if (!role.equals("admin")) return 403;
++        if (role.equals("guest")) return 403;
+        return members.remove(user) ? 204 : 404;
+    }
+
+    void suite() {
+-        assert remove("admin", "unknown") == 404;
+        assert remove("admin", "jo") == 204;
+    }
+}
+---
+new Service().suite();
+var service = new Service();
+return "member=" + service.remove("member", "jo") + ",present=" + service.members.contains("jo")
+    + ",adminMissing=" + service.remove("admin", "unknown");
+---
+member=403,present=true,adminMissing=404

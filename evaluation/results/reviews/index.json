@@ -1,0 +1,152 @@
+{
+  "version": "version: 7330 (0cdce38a9)\nbuilt with AppleClang 15.0.0.15000309 for Darwin arm64\n",
+  "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "options": [
+    "-no-cnv",
+    "--no-display-prompt",
+    "--no-escape",
+    "--no-warmup",
+    "--color",
+    "off",
+    "-c",
+    "1536",
+    "-n",
+    "768",
+    "-t",
+    "4",
+    "-ngl",
+    "0",
+    "--device",
+    "none",
+    "-b",
+    "128",
+    "--temp",
+    "0",
+    "--seed",
+    "314159",
+    "--json-schema",
+    "{\"type\": \"array\", \"maxItems\": 4, \"items\": {\"type\": \"object\", \"properties\": {\"severity\": {\"type\": \"string\", \"enum\": [\"critical\", \"high\", \"medium\", \"low\"]}, \"issue\": {\"type\": \"string\"}, \"evidence\": {\"type\": \"string\"}, \"recommendation\": {\"type\": \"string\"}}, \"required\": [\"severity\", \"issue\", \"evidence\", \"recommendation\"], \"additionalProperties\": false}}"
+  ],
+  "reviews": {
+    "R17": {
+      "case": "01",
+      "arm": "generic",
+      "prompt": "412dc02619fd74e64f73a9616e481f87fbc6fc217ab02f24c790b0f3624ea563",
+      "output": "d55efd361a3d28b3081e1ae209f8c41256845e05c3702b810cf81273dfa19805"
+    },
+    "R16": {
+      "case": "01",
+      "arm": "risk",
+      "prompt": "cd9502d73610678398a163c909d38b619c7d15e3bf6ae824d7d008a2b104ac66",
+      "output": "40e0b2761e540c78f1c1129679c166ce065abd9aae28b885dd00c1b71f2143dc"
+    },
+    "R11": {
+      "case": "02",
+      "arm": "risk",
+      "prompt": "976e43f6c6e26c63f1173c92ec686c8318f606dd1da6130f6a6e50c4f04be5f1",
+      "output": "7952efd480529b5f3637a9f70eae27eb3cb55085e978f1bd53478a788c3789e8"
+    },
+    "R09": {
+      "case": "02",
+      "arm": "generic",
+      "prompt": "220c4b6ac1267bb8877a1023ad8da28aea4c3c62dd6ef650b9619797ad9e8a0d",
+      "output": "a03f26516078e9fb104ad2f689446c430cea20320eee5814b98e0a3e101dec45"
+    },
+    "R10": {
+      "case": "03",
+      "arm": "generic",
+      "prompt": "c1f67c35e328751c32efcf734b7b151001032b9d6461dc6153e282323b7df626",
+      "output": "2c2c1fe05644489d603529614286c86b5bbe9a5e724c8e4aa6026e51573e73e0"
+    },
+    "R20": {
+      "case": "03",
+      "arm": "risk",
+      "prompt": "150e6c3b5ecd0c4b98430a556c3ab67eb6e92dba4b2220621e605c313e1eb065",
+      "output": "40e48c7a2140e0eec2f5ef9c62b653b5909ea8ab85ff024b6531e141c5b2ed37"
+    },
+    "R04": {
+      "case": "04",
+      "arm": "risk",
+      "prompt": "e51c4bbad61fa0f5c6b4e09abbc8553f6e688aa3ae4e48774dafb50e90859d5d",
+      "output": "81008e08b976e3fb2cf2c995b52f6cef91925e48026267aabad1818825ece1c3"
+    },
+    "R05": {
+      "case": "04",
+      "arm": "generic",
+      "prompt": "ade0b3f24712e1d6946778066dbb449e3c69034e9def4d94eb143a38f50e494a",
+      "output": "0fcac2ef7f45b6f167ffacd056efc358e9e5ce7ed7586b201537641356aaf2eb"
+    },
+    "R01": {
+      "case": "05",
+      "arm": "generic",
+      "prompt": "6869797d07315851772bc6aa832bb56a0abf5eb0b4d766f17c18f2934b4bdde4",
+      "output": "72a27dc6eff0e5beef94932a775185b505aa4301e88b9052a2a8fa05a3ab215e"
+    },
+    "R19": {
+      "case": "05",
+      "arm": "risk",
+      "prompt": "e48e1699e3258e733195a6666239770051293b56bdfad431ed1e68bda2e3400f",
+      "output": "a972b8d04aa0bae28effc3fa901be87a1cd8131d6ceba43bda34fc9f70b92947"
+    },
+    "R06": {
+      "case": "06",
+      "arm": "risk",
+      "prompt": "a94c6a30edf23d2fafb27a9308587ab0d022c3526daff9e1f2835c238bdf2bb7",
+      "output": "36187e7fe5138ba3f29e0029f91c6e7a6fc46a5bb611788430d183e7c02af4f7"
+    },
+    "R18": {
+      "case": "06",
+      "arm": "generic",
+      "prompt": "6d17d529b67cb727d66cf6e98c5e96bd810804a7764d6432763dc46628aa2707",
+      "output": "d46b4ec1f256451e08a04c2ae8ae29e379d770addd7c0c85d46dfea4e26493ae"
+    },
+    "R03": {
+      "case": "07",
+      "arm": "generic",
+      "prompt": "127fa09b0856642c7f88456e1e44ee365609a203a639d3f6822564c7821a94dd",
+      "output": "d141bbe82c255433f11c58eff793447e9bd54afdeb7f6155a4ad92abef22a1d4"
+    },
+    "R14": {
+      "case": "07",
+      "arm": "risk",
+      "prompt": "3283162c07840456b1bc900e2cb46ce61ad96dce770b1d284f903feb2c6d7b92",
+      "output": "714c0fce52c1362619640dff9346f48d7faa10867bd088ff28df0bedf246bb1f"
+    },
+    "R08": {
+      "case": "08",
+      "arm": "risk",
+      "prompt": "9a8233110b87e93b70a6fbe84901e7fc2cfc4528f80e5397f921a87592e5b032",
+      "output": "b8358a8b3cdff10b87c1a67c9e354a5528a6f9c12ce1e38ceee1324af5dcaa5d"
+    },
+    "R07": {
+      "case": "08",
+      "arm": "generic",
+      "prompt": "81f966ca4bd841a6bc71ecb7605acb4f55ad8669b83523af5b23799a722c13d2",
+      "output": "a1d70aabeef4b47dade1f3ad5e6fd228dfb219ac92b00a56793d2a6cf3209b91"
+    },
+    "R15": {
+      "case": "09",
+      "arm": "generic",
+      "prompt": "d7fd72a1fc618129880120ad2026c63aa372f711e8f0a9ba4f5eb1baeae75266",
+      "output": "0c8fd3e0f8114e3a05bee9281fbe5f14496afee12ef8abb2f68781e4501e9442"
+    },
+    "R02": {
+      "case": "09",
+      "arm": "risk",
+      "prompt": "04321824fb19245dd8aad6d6285b449b17d907cbef30b8434b12935b80ab3d18",
+      "output": "c4a969fbcf941bd595642be521b1c30b3e5474ab94e428d71239d6b4b030156e"
+    },
+    "R13": {
+      "case": "10",
+      "arm": "risk",
+      "prompt": "037c4ce1624f32e76c02635e40f5bd94570429946c64ed056590d636abf93c84",
+      "output": "695b6c13c80a62fb6439e2b463cce847b44f355993c5ff39803eb826f736ec58"
+    },
+    "R12": {
+      "case": "10",
+      "arm": "generic",
+      "prompt": "456eade84002ed7e18a571ee3189ba99e44e1d42c2a6dc119243e3e20d042763",
+      "output": "f742f47820f27389d8bc7f5b914a73c98413abe91a445e7e8e9613c313ea8d45"
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 An experimental, local-first Java PR verification engine designed to turn review hypotheses into reproducible behavioral evidence.
 
-> Project status: design and implementation roadmap. The replay engine, AI adapter and benchmarks are not implemented yet.
+> [Read the local evaluation](EVALUATION.md) and [Medium outline](ARTICLE_OUTLINE.md). The pilot compares two prompts on ten synthetic Java changes and replays trusted fixture checks. General PR replay, isolation and production integration remain on the roadmap.
 
 ## Why this project exists
 

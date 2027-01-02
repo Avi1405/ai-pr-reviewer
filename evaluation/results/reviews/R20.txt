@@ -1,0 +1,8 @@
+[{
+  "severity": "high",
+  "issue": "Potential race condition in `reserve` method",
+  "evidence": "The `reserve` method uses `compareAndSet` to decrement the `seats` count, which is not atomic. This can lead to a race condition if multiple threads attempt to reserve the last seat at the same time.",
+  "recommendation": "Use `AtomicInteger`'s `decrementAndGet` method instead of `compareAndSet` to ensure atomicity."
+}] [end of text]
+
+

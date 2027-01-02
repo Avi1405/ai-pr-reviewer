@@ -1,0 +1,22 @@
+Modernize shipment submission
+The carrier dispatches one parcel per distinct token. One order must ship once, including sequential retries with different request IDs. Legacy clients require the key tracking in the response and ignore extra keys. Both inputs are non-null, globally unique within their own ID space. Calls are serialized.
+---
+import java.util.*;
+
+class Service {
+    final Map<String, Integer> parcels = new HashMap<>();
+
+    Map<String, Integer> ship(String orderId, String requestId) {
+-        int number = parcels.computeIfAbsent(orderId, k -> parcels.size() + 1);
+-        return Map.of("tracking", number);
++        int number = parcels.computeIfAbsent(requestId, k -> parcels.size() + 1);
++        return Map.of("trackingId", number);
+    }
+}
+---
+var service = new Service();
+var first = service.ship("order-1", "req-1");
+service.ship("order-1", "req-2");
+return "parcels=" + service.parcels.size() + ",tracking=" + first.get("tracking");
+---
+parcels=1,tracking=1

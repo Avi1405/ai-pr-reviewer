@@ -1,0 +1,8 @@
+[{
+  "severity": "high",
+  "issue": "Incorrect field name in response",
+  "evidence": "The method `order` returns a map with the key `totalCents` instead of `amount`.",
+  "recommendation": "Change the key in the map to `amount` to ensure consistency with the expected response format."
+}] [end of text]
+
+

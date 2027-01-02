@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"Timeout can follow a successful capture","evidence":"The method `pay` does not include any logic to handle timeouts or retries. If a successful capture occurs, the method does not wait for a timeout before proceeding with the next capture attempt. This can lead to a timeout occurring after a successful capture, which is not desirable.","recommendation":"Add logic to handle timeouts and retries. For example, you can use a loop to retry the capture until a timeout occurs or a successful capture is made."}] [end of text]
+
+

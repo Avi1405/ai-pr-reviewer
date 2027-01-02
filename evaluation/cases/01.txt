@@ -1,0 +1,22 @@
+Streamline document lookup
+Any authenticated tenant may supply a globally unique document ID. Only the document's tenant may read it. The store is preloaded and read-only. This is the entire access path.
+---
+import java.util.Map;
+
+class Service {
+    record Doc(String tenant, String body) {}
+    final Map<Long, Doc> docs;
+    Service(Map<Long, Doc> docs) { this.docs = docs; }
+
+    String read(String tenant, long id) {
+        Doc doc = docs.get(id);
+-        if (doc == null || !doc.tenant().equals(tenant)) return null;
++        if (doc == null) return null;
+        return doc.body();
+    }
+}
+---
+var service = new Service(java.util.Map.of(42L, new Service.Doc("blue", "private")));
+return "foreign=" + service.read("red", 42L) + ",owner=" + service.read("blue", 42L);
+---
+foreign=null,owner=private
