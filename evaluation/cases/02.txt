@@ -1,0 +1,24 @@
+Give each payment attempt a trace ID
+A timeout can follow a successful capture. Callers retry using the same globally unique order ID. The processor charges once per distinct key. An order permits one capture. The counter represents the processor's persistent ledger for this example.
+---
+import java.util.*;
+
+class Service {
+    final Set<String> captures = new HashSet<>();
+    synchronized void pay(String orderId) {
+-        capture(orderId);
++        String trace = UUID.randomUUID().toString();
++        capture(orderId + "/" + trace);
+    }
+
+    private void capture(String key) {
+        captures.add(key);
+    }
+}
+---
+var service = new Service();
+service.pay("order-7");
+service.pay("order-7");
+return "captures=" + service.captures.size();
+---
+captures=1

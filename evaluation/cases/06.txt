@@ -1,0 +1,13 @@
+Apply the formatter to invoice labels
+The label is a display string. Invoice IDs are non-null. No other change is in scope.
+---
+class Service {
+-    String label(String id){return "Invoice "+id;}
++    String label(String id) {
++        return "Invoice " + id;
++    }
+}
+---
+return new Service().label("A7");
+---
+Invoice A7

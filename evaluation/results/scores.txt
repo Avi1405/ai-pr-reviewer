@@ -1,0 +1,33 @@
+Expected 11 critical 5 mixed 3
+
+ generic
+01 {'tenant': ('medium', 1, 1)} miss [] fp 0
+02 {} miss ['capture'] fp 1
+03 {'seats': ('medium', 1, 0)} miss [] fp 0
+04 {} miss ['total'] fp 1
+05 {} miss ['missTest'] fp 1
+06 {} miss [] fp 1
+07 {} miss [] fp 1
+08 {} miss ['column', 'money'] fp 1
+09 {'role': ('high', 2, 1)} miss ['adminTest'] fp 0
+10 {} miss ['dispatch', 'tracking'] fp 1
+{'fp': 7, 'duplicates': 0, 'other': 0, 'clean_fp': 2, 'abstain': 0, 'critical': 2, 'exact': 0, 'first': 1, 'ordered': 0}
+matched 3 evidence 4 action 2 max each 6 full actions 0
+shared 2 evidence 3 action 2 max each 4 full actions 0
+missed 8 all-gold max each 22
+
+ risk
+01 {'tenant': ('high', 2, 1)} miss [] fp 0
+02 {} miss ['capture'] fp 1
+03 {} miss ['seats'] fp 1
+04 {} miss ['total'] fp 1
+05 {'missTest': ('high', 1, 1)} miss [] fp 0
+06 {} miss [] fp 1
+07 {} miss [] fp 1
+08 {} miss ['column', 'money'] fp 4
+09 {'role': ('high', 2, 1)} miss ['adminTest'] fp 0
+10 {} miss ['dispatch', 'tracking'] fp 1
+{'fp': 10, 'duplicates': 1, 'other': 0, 'clean_fp': 2, 'abstain': 0, 'critical': 2, 'exact': 0, 'first': 1, 'ordered': 0}
+matched 3 evidence 5 action 3 max each 6 full actions 0
+shared 2 evidence 4 action 2 max each 4 full actions 0
+missed 8 all-gold max each 22

@@ -1,0 +1,8 @@
+[{
+  "severity": "high",
+  "issue": "Regression check for the `status` method",
+  "evidence": "The `status` method is not covered by any regression tests. The build runs suite() with assertions enabled, but the hit and missing-record outcomes must have regression tests.",
+  "recommendation": "Add regression tests for the `status` method. For example, add a test that checks the behavior of the method when the input map is empty."
+}] [end of text]
+
+

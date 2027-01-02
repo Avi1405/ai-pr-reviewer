@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"Consolidate lookup tests into one smoke check","evidence":"The current tests for the `status` method are separate and do not share the same catalog. This makes it difficult to maintain and update the tests. Consolidating them into one smoke check would make it easier to manage and update the tests.","recommendation":"Consolidate the lookup tests into one smoke check."}] [end of text]
+
+

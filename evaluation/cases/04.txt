@@ -1,0 +1,15 @@
+Standardize the order response
+The map is serialized directly as a v1 JSON response. Deployed mobile clients require the numeric field totalCents. Additional fields are ignored. All amounts are in cents.
+---
+import java.util.Map;
+
+class Service {
+    Map<String, Long> order(long cents) {
+-        return Map.of("totalCents", cents);
++        return Map.of("amount", cents);
+    }
+}
+---
+return "v1.totalCents=" + new Service().order(2499L).get("totalCents");
+---
+v1.totalCents=2499

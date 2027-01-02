@@ -1,0 +1,8 @@
+[{
+  "severity": "high",
+  "issue": "Security vulnerability",
+  "evidence": "The `read` method does not check if the document's tenant matches the authenticated tenant. This allows any authenticated tenant to read any document, regardless of its tenant.",
+  "recommendation": "Add a check to ensure that the document's tenant matches the authenticated tenant before returning the document's body."
+}] [end of text]
+
+

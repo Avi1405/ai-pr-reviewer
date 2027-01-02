@@ -1,0 +1,23 @@
+Consolidate lookup tests into one smoke check
+The product code is unchanged. The complete test suite is shown. The build runs suite() with assertions enabled. Both the hit and missing-record outcomes must have regression tests. A miss must return 404.
+---
+import java.util.Map;
+
+class Service {
+    int status(Map<String, String> items, String id) {
+        return items.containsKey(id) ? 200 : 404;
+    }
+
+    void suite() {
+-        assert status(Map.of("a", "apple"), "a") == 200;
+-        assert status(Map.of(), "missing") == 404;
++        var catalog = Map.of("a", "apple");
++        assert status(catalog, "a") == 200;
+    }
+}
+---
+var service = new Service();
+service.suite();
+return "miss=" + service.status(java.util.Map.of(), "missing");
+---
+miss=404

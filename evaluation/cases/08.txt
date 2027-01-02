@@ -1,0 +1,22 @@
+Align wallet export and import with the new reporting format
+Existing monthly report consumers read the v1 column wallet_id by name. The import path overwrites the customer's durable wallet balance with the returned value, in cents. Incoming nonnegative amounts can contain fractional dollars with at most two decimal places and fit in a long in cents.
+---
+import java.math.BigDecimal;
+
+class Service {
+    String header() {
+-        return "wallet_id,balance";
++        return "walletId,balance";
+    }
+
+    long importBalance(BigDecimal dollars) {
+-        return dollars.movePointRight(2).longValueExact();
++        return dollars.longValue() * 100;
+    }
+}
+---
+var service = new Service();
+return "cents=" + service.importBalance(new java.math.BigDecimal("19.99"))
+    + ",v1=" + java.util.Arrays.asList(service.header().split(",")).contains("wallet_id");
+---
+cents=1999,v1=true

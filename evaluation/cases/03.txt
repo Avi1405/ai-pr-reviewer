@@ -1,0 +1,32 @@
+Simplify the last-seat allocation path
+Two threads share one instance. Exactly one request may reserve the last seat. The optional telemetry hook may block after a snapshot is taken. There is no cancellation or replenishment.
+---
+import java.util.concurrent.atomic.AtomicInteger;
+
+class Service {
+    final AtomicInteger seats = new AtomicInteger(1);
+
+    boolean reserve(Runnable telemetry) {
+        int remaining = seats.get();
+        telemetry.run();
+-        return remaining > 0 && seats.compareAndSet(remaining, remaining - 1);
++        if (remaining == 0) return false;
++        seats.decrementAndGet();
++        return true;
+    }
+}
+---
+var service = new Service();
+var barrier = new java.util.concurrent.CyclicBarrier(2);
+Runnable hook = () -> {
+    try { barrier.await(3, java.util.concurrent.TimeUnit.SECONDS); }
+    catch (Exception ex) { throw new IllegalStateException(ex); }
+};
+try (var pool = java.util.concurrent.Executors.newFixedThreadPool(2)) {
+    var first = pool.submit(() -> service.reserve(hook));
+    var second = pool.submit(() -> service.reserve(hook));
+    int count = (first.get() ? 1 : 0) + (second.get() ? 1 : 0);
+    return "accepted=" + count + ",left=" + service.seats.get();
+}
+---
+accepted=1,left=0

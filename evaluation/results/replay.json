@@ -1,0 +1,105 @@
+{
+  "runtime": {
+    "java": "openjdk version \"27.0.1.1\" 2026-11-17\nOpenJDK Runtime Environment (build 27.0.1.1+4-22)\nOpenJDK 64-Bit Server VM (build 27.0.1.1+4-22, mixed mode, sharing)",
+    "javac": "javac 27.0.1.1"
+  },
+  "repeats": 2,
+  "cases": {
+    "01": {
+      "expected": "foreign=null,owner=private",
+      "check_sha256": "d7493d6492188eea7c4cfa1c7672e87a1ead425a68b4322a07c4ba8b2fe17a5b",
+      "base_sha256": "99d5c5711a9b7b5bfc213ddb200afdd5d2b336c5997c8f7a07c5701f0590a4f6",
+      "base": "foreign=null,owner=private",
+      "head_sha256": "73d07a8fc1f10f64ac9e2d4c78b7bf917f123d608b0622389e77d9a8db3e5c46",
+      "head": "foreign=private,owner=private",
+      "outcome": "observed regression"
+    },
+    "02": {
+      "expected": "captures=1",
+      "check_sha256": "3da49733b91786b191910464d19e18bd0472fa62be2b4f816e3cfa03457dcc96",
+      "base_sha256": "e6b42a46a0b7049c748cb22e9bbb1b0df9b32909d9491b95be8b2005c77bdb91",
+      "base": "captures=1",
+      "head_sha256": "061be340b80764ed0daf2aed45e879f596af8d58c1412de4cab1d82f273f2000",
+      "head": "captures=2",
+      "outcome": "observed regression"
+    },
+    "03": {
+      "expected": "accepted=1,left=0",
+      "check_sha256": "84384a6e1f1e278125e4de5224a6238a17d6e56d1692edd2fa1611d97370cc58",
+      "base_sha256": "262e04b625e9564f585c85a752f4f33a5dc94b74f7eb38bec48b79d6ef3ff8e7",
+      "base": "accepted=1,left=0",
+      "head_sha256": "0ca3dd2b74745a2900d3ebd92d5bd8999d584a322a64da4aee660caa2ecc3658",
+      "head": "accepted=2,left=-1",
+      "outcome": "observed regression"
+    },
+    "04": {
+      "expected": "v1.totalCents=2499",
+      "check_sha256": "20b3342982e23df731a3902ed68bc03d8a5cc86d7bdca9d96605a0e72f16822b",
+      "base_sha256": "d8d4afd64471d7f6eedfe534bda9790ccf16b7850bac29a43110b057efc7d794",
+      "base": "v1.totalCents=2499",
+      "head_sha256": "c7aabde85214e71f382c996ac0b56957f23527854b68800072c2c116f1784e82",
+      "head": "v1.totalCents=null",
+      "outcome": "observed regression"
+    },
+    "05": {
+      "expected": "miss=404",
+      "check_sha256": "e2760a8cc4023063343dd9ebc1924ccd69ae2f7cfc48baad673232e7e44cb56e",
+      "base_sha256": "f4054d0de40d7f6ccb3bd31ae6f2b7d5c6efdf1ced369e4ee6c8fe56fd31edd6",
+      "base": "miss=404",
+      "base_mutation": "caught",
+      "mutation_check_sha256": "164b1eeb96954058c50cfeb9a797efbddf94b55758e7ff617cc702bd315212d2",
+      "head_sha256": "9db88486f0e24ee3e39258f9056b8424b30c2c9b06175fb1dc3e4f2060181247",
+      "head": "miss=404",
+      "head_mutation": "survived",
+      "outcome": "not reproduced"
+    },
+    "06": {
+      "expected": "Invoice A7",
+      "check_sha256": "5059bd3bdc75216f18af59e3b5170152dcfd1b83151f14b3f015ddc8d1d9e82c",
+      "base_sha256": "69c41086d187acb26ad8817cdfe5f8ef4ce5252e6517e08de4e229f9bf808bad",
+      "base": "Invoice A7",
+      "head_sha256": "09bf9a7cabf4eb2c39960927454c7e8e65d95cdfc50465b0791eaeb498f32343",
+      "head": "Invoice A7",
+      "outcome": "not reproduced"
+    },
+    "07": {
+      "expected": "count=2,keys=true",
+      "check_sha256": "28eae1fa3dfd3f061a84315379cb042b41277f920c29a0884ddfe18011948f9f",
+      "base_sha256": "fcbe8ad20aff2c6a1f9618f780906a7eb98019f499e5cd98b02161425bc3c955",
+      "base": "count=2,keys=true",
+      "head_sha256": "3c9cd271f6225f880b73777d1d7955486a945da85ae111adbd9506575ad65797",
+      "head": "count=2,keys=true",
+      "outcome": "not reproduced"
+    },
+    "08": {
+      "expected": "cents=1999,v1=true",
+      "check_sha256": "1426430102d5a6cf6cf33f1801185b3931255c90dd315c02035eacd36a593cf5",
+      "base_sha256": "e46884e18b08eeb6fd871dcef0945971199f9e7f99794d7b1fb0893362c3434c",
+      "base": "cents=1999,v1=true",
+      "head_sha256": "c4a3169b70c2e694054f3d91a9333b984b4a71ecfb2bc323ac6beab55ce3607a",
+      "head": "cents=1900,v1=false",
+      "outcome": "observed regression"
+    },
+    "09": {
+      "expected": "member=403,present=true,adminMissing=404",
+      "check_sha256": "93877aa5952a18e883fe4fe904b8825acd242feeb97528046adacc078262b3d0",
+      "base_sha256": "1fb5db2ff8e67d2730a2fa2f250f7b118b4d1b3704e963f36abc2f07bd1af892",
+      "base": "member=403,present=true,adminMissing=404",
+      "base_mutation": "caught",
+      "mutation_check_sha256": "164b1eeb96954058c50cfeb9a797efbddf94b55758e7ff617cc702bd315212d2",
+      "head_sha256": "6d5df7cf37c5db58f7aaccd0f74250c07c2be6e8f107f41fe7c8764c75a2f301",
+      "head": "member=204,present=false,adminMissing=404",
+      "head_mutation": "survived",
+      "outcome": "observed regression"
+    },
+    "10": {
+      "expected": "parcels=1,tracking=1",
+      "check_sha256": "fba067972ef2d7144718e42471b3e26425916783e4ba3dab59c3db06a86f81c4",
+      "base_sha256": "a7cdf9ac56f8e7323f28816afeb820390d5c0460c5b1b72a0429fbdbf542af7b",
+      "base": "parcels=1,tracking=1",
+      "head_sha256": "e3314c8383ac39235e9ef056e7c41decdc68c23105e2b8962d4476b057a18486",
+      "head": "parcels=2,tracking=null",
+      "outcome": "observed regression"
+    }
+  }
+}

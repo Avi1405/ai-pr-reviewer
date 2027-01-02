@@ -1,0 +1,3 @@
+[{"severity":"medium","issue":"The method `read` does not check if the document's tenant matches the authenticated tenant before returning the document's body.","evidence":"The method `read` does not check if the document's tenant matches the authenticated tenant before returning the document's body.","recommendation":"Add a check to ensure that the document's tenant matches the authenticated tenant before returning the document's body."}] [end of text]
+
+

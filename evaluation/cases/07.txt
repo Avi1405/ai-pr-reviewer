@@ -1,0 +1,26 @@
+Extract the payout key builder
+The gateway deduplicates by the exact key string. Keys must stay stable across deploys and retries. Merchant and payout IDs are non-null decimal strings. No other fields influence identity. Each distinct key records one transfer.
+---
+import java.util.HashSet;
+import java.util.Set;
+
+class Service {
+    final Set<String> transfers = new HashSet<>();
+    synchronized void send(String merchant, String payout) {
+-        transfers.add(merchant + ":" + payout);
++        transfers.add(key(merchant, payout));
++    }
++
++    private String key(String account, String ref) {
++        return account + ":" + ref;
+    }
+}
+---
+var service = new Service();
+service.transfers.add("12:34");
+service.send("12", "34");
+service.send("12", "34");
+service.send("1", "234");
+return "count=" + service.transfers.size() + ",keys=" + service.transfers.containsAll(java.util.Set.of("12:34", "1:234"));
+---
+count=2,keys=true

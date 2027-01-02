@@ -1,0 +1,8 @@
+[{
+    "severity": "high",
+    "issue": "Timeout can follow a successful capture",
+    "evidence": "The capture method does not include a timeout mechanism, which can lead to a timeout after a successful capture.",
+    "recommendation": "Add a timeout mechanism to the capture method to prevent a timeout after a successful capture."
+}] [end of text]
+
+
