@@ -53,3 +53,7 @@ Only run reviewed, bundled fixtures. Temporary directories do not isolate untrus
 1. [Validate deterministic retry safety and compare with plain JUnit (#5)](https://github.com/Avi1405/ai-pr-reviewer/issues/5).
 2. After maintainer approval, [build the replay CLI (#1)](https://github.com/Avi1405/ai-pr-reviewer/issues/1) and [validate isolation and evidence integrity (#3)](https://github.com/Avi1405/ai-pr-reviewer/issues/3).
 3. [Prepare a reviewed v0.1 release (#4)](https://github.com/Avi1405/ai-pr-reviewer/issues/4). [Optional AI hypothesis import (#2)](https://github.com/Avi1405/ai-pr-reviewer/issues/2) is deferred until after v0.1.
+
+## License
+
+[MIT License](LICENSE) · Copyright © 2027 Avi1405
