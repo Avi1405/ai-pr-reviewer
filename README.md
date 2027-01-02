@@ -1,69 +1,59 @@
-# AI PR Reviewer
+# InvariantGate
 
 **Don't just flag a regression. Reproduce it.**
 
-An experimental, local-first Java PR verification engine designed to turn review hypotheses into reproducible behavioral evidence.
+InvariantGate runs the same trusted Java check on two versions of a change and compares what happened. The pilot runs locally in the `ai-pr-reviewer` repository.
 
-> [Read the local evaluation](EVALUATION.md) and [Medium outline](ARTICLE_OUTLINE.md). The pilot compares two prompts on ten synthetic Java changes and replays trusted fixture checks. General PR replay, isolation and production integration remain on the roadmap.
+> **Available today** · Ten synthetic Java cases, a wallet demo and a recorded comparison of two AI review prompts.
+>
+> **Out of scope today** · Arbitrary PR execution, automatic GitHub comments, approvals and merges. A human decides what to ship.
 
-## Why this project exists
+## Try the wallet demo
 
-AI reviewers are useful at finding suspicious changes. A plausible comment, however, is not the same as an observed regression. This project explores a narrower problem: can the same trusted behavioral check pass on the base revision and fail on the proposed change?
+From the repository root, use Python 3.11+ and a JDK with `java` and `javac` on PATH that supports `--release 21`. No pip packages, model, account or API key are needed.
 
-The goal is to complement existing reviewers, not replace them. A hypothesis can come from a human, another review tool, or an optional AI adapter. The evidence format and replay engine are independent of the model.
+```sh
+python3 -B evaluation/demo.py
+```
 
-## Example (illustrative, not actual tool output)
+The [wallet change](evaluation/cases/08.txt) converts dollars to an integer before multiplying by 100. Watch what happens to **$19.99**.
 
-A retry refactor may cause a duplicate payment.
+| Observation | Base | Head |
+| --- | ---: | ---: |
+| Balance in cents | 1,999 | 1,900 |
+| Legacy `wallet_id` column present | Yes | No |
+| Check | PASS | FAIL |
 
-| Check | Base | PR head |
-| --- | --- | --- |
-| Submit the same idempotency key twice | One charge | Two charges |
-| Expected assertion | Pass | Fail |
+Both AI prompts missed the 99-cent loss. The failed head check is expected. The demo exits successfully when it reproduces both seeded changes.
 
-Outcome: **observed regression**, if the same approved check reproduces the result in both environments. The evidence bundle should identify the exact commits, check digest, inputs, runtime, sanitized results, and reproduction instructions.
+## What the pilot found
 
-A passing check does not establish that the PR is safe; it only means that this particular failure was not reproduced.
+Both prompts detected **2 of 5 critical issues**. The generic prompt raised 7 distinct false positives and the risk-aware prompt raised 10. The checks ran independently. Neither prompt saw their results.
 
-## Proposed workflow
+[Reproduce the pilot in three commands](EVALUATION.md#reproduce-the-pilot-in-three-commands) · [Review the evidence](evaluation/results/replay.json) · [Read the article outline](ARTICLE_OUTLINE.md)
+
+## How replay works
 
 ```mermaid
 flowchart TD
-    A[Human or AI review hypothesis] --> B[Approved behavioral check]
-    B --> C[Replay on base revision]
-    B --> D[Replay on PR head]
-    C --> E[Compare observed outcomes]
+    A["Review hypothesis"] --> B["Human-approved check"]
+    B --> C["Run on base"]
+    B --> D["Run on head"]
+    C --> E["Compare observations"]
     D --> E
-    E --> F[Versioned evidence bundle]
-    F --> G[Human review]
+    E --> F["Evidence for human review"]
 ```
 
-### Planned outcomes
+A passing base and failing head indicate an **observed regression** for this check. Two passes mean the failure was **not reproduced**. Two failures may indicate an existing problem or an incompatible check. A failing base and passing head indicate an improvement. A build error, timeout or inconsistent repeat is inconclusive.
 
-- **Observed regression:** base passes, head fails the same assertion.
-- **Not reproduced:** both pass.
-- **Pre-existing failure or incompatible check:** both fail.
-- **Observed improvement:** base fails, head passes.
-- **Inconclusive:** build error, timeout, nondeterminism, unsupported execution or invalid evidence.
+Only run reviewed, bundled fixtures. Temporary directories do not isolate untrusted code. [Security boundaries](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-## Initial scope
+## Roadmap
 
-- Java 21, Maven and JUnit 5; start with small backend projects.
-- Idempotency, tenant authorization, concurrency and API compatibility checks.
-- Local-first differential replay of trusted checks, with isolated execution required before running arbitrary PR code.
-- Reviewer-neutral hypothesis and evidence formats; no API key needed for the offline demo.
-- Optional AI-assisted check proposals, explicitly approved before execution.
-- Quality evaluation comparing hypothesis-only findings with evidence-gated outcomes, including missed regressions and abstentions.
+1. [Validate deterministic retry safety and compare with plain JUnit (#5)](https://github.com/Avi1405/ai-pr-reviewer/issues/5).
+2. After maintainer approval, [build the replay CLI (#1)](https://github.com/Avi1405/ai-pr-reviewer/issues/1) and [validate isolation and evidence integrity (#3)](https://github.com/Avi1405/ai-pr-reviewer/issues/3).
+3. [Prepare a reviewed v0.1 release (#4)](https://github.com/Avi1405/ai-pr-reviewer/issues/4). [Optional AI hypothesis import (#2)](https://github.com/Avi1405/ai-pr-reviewer/issues/2) is deferred until after v0.1.
 
-## Implementation roadmap
+## License
 
-1. [Differential replay engine](https://github.com/Avi1405/ai-pr-reviewer/issues/1)
-2. [Hypothesis adapters and evaluation](https://github.com/Avi1405/ai-pr-reviewer/issues/2)
-3. [Execution isolation and evidence integrity](https://github.com/Avi1405/ai-pr-reviewer/issues/3)
-4. [Reproducible demo and release preparation](https://github.com/Avi1405/ai-pr-reviewer/issues/4)
-
-## Boundaries
-
-No automatic PR posting, generic review summaries, hosted dashboard or marketplace integration in the first release. Untrusted code must never run directly on the host. Sandbox execution and behavioral tests have limitations: they do not prove full program correctness or guarantee adversarial security.
-
-The first milestone is a reproducible before/after demonstration with honest evaluation results, not a claim to outperform existing tools.
+[MIT License](LICENSE) · Copyright © 2027 Avi1405

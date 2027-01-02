@@ -1,0 +1,36 @@
+# Python environments, builds and test output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+
+# Java and IDE output
+*.class
+target/
+build/
+.gradle/
+out/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Local configuration and optional model runs
+.env
+.env.*
+!.env.example
+*.gguf
+/local-model/
+/fresh-run*/
+/masked-reviews.txt
+/replay-local.json
