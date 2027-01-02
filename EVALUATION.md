@@ -1,30 +1,51 @@
-# Which PR finding matters most?
+# InvariantGate pilot · Which PR finding matters most?
 
-**The risk-focused prompt did not improve critical detection or ranking in this pilot.** Both prompts caught the two authorization defects. Both missed duplicate capture, wallet corruption and duplicate dispatch. The risk prompt explained one shared finding more clearly, but it also produced three more distinct false positives. The wallet PR accounted for the entire net difference in false positives.
-
-In that PR the new expression `dollars.longValue() * 100` discarded the fractional dollars before scaling. Replaying $19.99 returned **1,900 cents instead of 1,999**. The [risk review](evaluation/results/reviews/R08.txt) returned four complaints. None identified that loss. The [generic review](evaluation/results/reviews/R07.txt) blamed the unchanged integer return type. A human can use the observed 99-cent discrepancy to ask for a specific correction, even if neither model did.
-
-This is a local, paired prompt experiment on ten authored Java changes. The independent Java checks ran separately. Neither prompt had access to their results. A human retains approval authority. The study cannot estimate the effect of showing replay evidence to reviewers or the performance of a deployed product. [Medium article outline](ARTICLE_OUTLINE.md) · [Scorer output](evaluation/results/scores.txt) · [Java observations](evaluation/results/replay.json)
-
-## Measured results
+**The risk-aware prompt did not improve critical detection or ranking.** Across ten synthetic Java changes, both prompts caught two authorization defects. Both missed duplicate payment capture, wallet corruption and duplicate dispatch.
 
 | Measure | Generic | Risk-aware |
 | --- | ---: | ---: |
-| Distinct expected issues detected | 3/11 | 3/11 |
 | Critical issues detected, regardless of assigned severity | 2/5 | 2/5 |
+| Distinct expected issues detected | 3/11 | 3/11 |
+| Distinct false positives | 7 | 10 |
+| Highest-impact finding first on mixed PRs | 1/3 | 1/3 |
+| Actionability points on the two issues both prompts detected | 2/4 | 2/4 |
+
+**Single-author, AI-assisted scoring.** The same AI assistant wrote the cases and graded the responses with prompt names hidden. No independent human rater validated the judgments. The pilot cannot establish production performance or how replay evidence would affect a human decision.
+
+## The 99 cents both reviews missed
+
+In [case 08](evaluation/cases/08.txt), the new expression `dollars.longValue() * 100` discarded the fractional dollars before scaling. Replaying $19.99 returned **1,900 cents instead of 1,999**. The [risk review](evaluation/results/reviews/R08.txt) returned four complaints. None identified that loss. The [generic review](evaluation/results/reviews/R07.txt) blamed the unchanged integer return type. A human can use the observed 99-cent discrepancy to ask for a specific correction, even if neither model did.
+
+The wallet case accounts for the entire net difference in false positives. The Java checks ran independently of the two prompts. Neither saw the replay observations. Run `python3 -B evaluation/demo.py` to see both versions side by side.
+
+## Reproduce the pilot in three commands
+
+From a trusted checkout, use Python 3.11+ and a JDK supporting `javac --release 21`. The recorded run used Python 3.12.6 and OpenJDK 27.0.1.1. The [Java record](evaluation/results/replay.json) includes the full runtime and compiler versions.
+
+```sh
+python3 -B -m unittest discover -s evaluation -v
+python3 -B evaluation/score.py
+python3 -B evaluation/replay.py > replay-local.json
+```
+
+The first two commands test the harness and recompute scores from saved judgments using Python alone. The third recompiles all ten cases and records the observations in `replay-local.json`. These commands require no model or network. See [verification and fresh inference](#reproduce-the-experiment) for how to compare files and generate new reviews.
+
+[Article outline](ARTICLE_OUTLINE.md) · [Scorer output](evaluation/results/scores.txt) · [Terms and evidence files](evaluation/README.md)
+
+## Detailed results
+
+| Measure | Generic | Risk-aware |
+| --- | ---: | ---: |
 | Missed issues, including critical misses | 8 (3 critical) | 8 (3 critical) |
 | Raw items returned | 10 | 14 |
-| Distinct false positives | 7 | 10 |
 | Duplicate reports excluded from FP count | 0 | 1 |
 | Clean PRs with a false alarm | 2/2 | 2/2 |
 | Invalid reviews or abstentions | 0/10 | 0/10 |
 | Exact severity among matches | 0/3 | 0/3 |
-| Highest-impact finding first on mixed PRs | 1/3 | 1/3 |
 | Both findings in correct order with distinct, correctly ranked severities | 0/3 | 0/3 |
 | Evidence points on matches · across all expected issues | 4/6 · 4/22 | 5/6 · 5/22 |
 | Actionability points on matches · across all expected issues | 2/6 · 2/22 | 3/6 · 3/22 |
-| Evidence points on the same two matched issues | 3/4 | 4/4 |
-| Actionability points on those same issues | 2/4 | 2/4 |
+| Evidence points on the two issues both prompts detected | 3/4 | 4/4 |
 | Matched findings giving both a sound fix and a discriminating test | 0/3 | 0/3 |
 
 The extra actionability point came from a different issue being found. On the two shared hits, both gave a specific guard to restore and neither gave a test. For tenant isolation, the risk review explicitly described one tenant reading another's document. The generic review stopped at the missing comparison. On member removal both opened with the unauthorized operation and omitted the lost test. That single PR accounts for both first-place successes.
@@ -106,12 +127,9 @@ The [recorded observations](evaluation/results/replay.json) include the toolchai
 
 ## Reproduce the experiment
 
-Run from the repository root. Python 3.11+ uses only its standard library. The recorded environment used Python 3.12.6 and OpenJDK 27.0.1.1 targeting Java 21. The first two commands require neither model weights nor a JDK.
+After the [three commands](#reproduce-the-pilot-in-three-commands), compare the fresh observations, source digests and check digests with the recorded cases. This comparison allows a different JDK version. Inspect the top-level `runtime` objects separately.
 
 ```sh
-python3 -B -m unittest discover -s evaluation -v
-python3 -B evaluation/score.py
-python3 -B evaluation/replay.py > replay-local.json
 python3 - <<'PY'
 import json
 from pathlib import Path
